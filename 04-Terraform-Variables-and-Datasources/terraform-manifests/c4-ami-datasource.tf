@@ -1,11 +1,11 @@
 # Get latest AMI ID for Amazon Linux2 OS
-data "aws_ami" "amzlinux2" {
+data "aws_ami" "amzlinux" {
   most_recent      = true
   owners           = ["amazon"]
 
   filter {
     name   = "name"
-    values = ["myami-*"]
+    values = ["al2023-ami-2023.*-x86_64"]
   }
 
   filter {
@@ -17,4 +17,10 @@ data "aws_ami" "amzlinux2" {
     name   = "virtualization-type"
     values = ["hvm"]
   }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
 }
+  

@@ -17,8 +17,5 @@ data "aws_ami" "amzlinux" {
     name   = "virtualization-type"
     values = ["hvm"]
   }
-  filter {
-    name   = "architecture"
-    values = ["x86_64"]
-  }
 }
+  

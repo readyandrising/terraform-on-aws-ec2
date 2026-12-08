@@ -1,40 +1,33 @@
-# Terraform Output Values
-/* Concepts Covered
-1. For Loop with List
-2. For Loop with Map
-3. For Loop with Map Advanced
-4. Legacy Splat Operator (latest) - Returns List
-5. Latest Generalized Splat Operator - Returns the List
-*/
-
-# Output - For Loop with List
+# Out for For Loop with Lists
 output "for_output_list" {
-  description = "For Loop with List"
-  value = [for instance in aws_instance.myec2vm: instance.public_dns]
+  description = "for loop with list"
+  value = [for instance in aws_instance.myec2vm : instance.public_dns]
 }
 
-# Output - For Loop with Map
-output "for_output_map1" {
-  description = "For Loop with Map"
-  value = {for instance in aws_instance.myec2vm: instance.id => instance.public_dns}
+# Out for For Loop with Maps
+output "for_out_map1" {
+  description = "for loop with map"
+  value = {for instance in aws_instance.myec2vm : instance.id => instance.public_dns}
+  
 }
 
-# Output - For Loop with Map Advanced
-output "for_output_map2" {
-  description = "For Loop with Map - Advanced"
+#Out for Output Advance
+output "for_out_map2" {
+  description = "for loop with map - Advanced"
   value = {for c, instance in aws_instance.myec2vm: c => instance.public_dns}
+  
 }
 
-# Output Legacy Splat Operator (Legacy) - Returns the List
-/*
-output "legacy_splat_instance_publicdns" {
+# Out Legacy Splat Operator
+output "legacy_splat_instance_public_dns" {
   description = "Legacy Splat Operator"
   value = aws_instance.myec2vm.*.public_dns
+  
 }
-*/
 
-# Output Latest Generalized Splat Operator - Returns the List
-output "latest_splat_instance_publicdns" {
-  description = "Generalized latest Splat Operator"
-  value = aws_instance.myec2vm[*].public_dns
+#Later Generalalized Splat Operator
+output "latest_splat_operator" {
+  description = "Latest Splat Operator"
+  value = aws_instance.myec2vm[*].public_dns 
+  
 }

@@ -24,7 +24,7 @@ description: Create AWS CodePipeline with Multiple Environments Dev and Staging
 
 ## Step-01: Copy terraform-manifests from Section-15
 - Copy `terraform-manifests` from Section-15 `15-Autoscaling-with-Launch-Templates`
-- Update `private-key\terraform-key.pem` with your private key with same name.
+- Update `private-key\northvirginia-key.pem` with your private key with same name.
 
 
 ## Step-02: c1-versions.tf - Terraform Backends

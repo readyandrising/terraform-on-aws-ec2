@@ -39,7 +39,7 @@
 - c4-03-vpc-outputs.tf
 - terraform.tfvars
 - vpc.auto.tfvars
-- private-key/terraform-key.pem
+- private-key/northvirginia-key.pem
 
 ## Step-03: Add app1-install.sh
 - Add `app1-install.sh` in working directory
@@ -276,12 +276,12 @@ resource "null_resource" "name" {
     host = aws_eip.bastion_eip.public_ip
     user = "ec2-user"
     password = ""
-    private_key = file("private-key/terraform-key.pem")
+    private_key = file("private-key/northvirginia-key.pem")
   } 
 
  # Copies the terraform-key.pem file to /tmp/terraform-key.pem
   provisioner "file" {
-    source      = "private-key/terraform-key.pem"
+    source      = "private-key/northvirginia-key.pem"
     destination = "/tmp/terraform-key.pem"
   }  
 
@@ -333,8 +333,8 @@ depends_on = [module.ec2_public, module.vpc]
 
 ### Step-10-03: c9-nullresource-provisioners.tf
 - We have put `depends_on` in Null Resource
-- This Null resource contains a file provisioner which will copy the `private-key/terraform-key.pem` to Bastion Host `ec2_public module created ec2 instance`. 
-- So we added explicit dependency in terraform to have this `null_resource` wait till respective EC2 instance is ready so file provisioner can copy the `private-key/terraform-key.pem` file
+- This Null resource contains a file provisioner which will copy the `private-key/northvirginia-key.pem` to Bastion Host `ec2_public module created ec2 instance`.
+- So we added explicit dependency in terraform to have this `null_resource` wait till respective EC2 instance is ready so file provisioner can copy the `private-key/northvirginia-key.pem` file
 ```t
  depends_on = [module.ec2_public ]
 ```
@@ -364,7 +364,7 @@ Observation:
 ## Step-12: Connect to Bastion EC2 Instance and Test
 ```t
 # Connect to Bastion EC2 Instance from local desktop
-ssh -i private-key/terraform-key.pem ec2-user@<PUBLIC_IP_FOR_BASTION_HOST>
+ssh -i private-key/northvirginia-key.pem ec2-user@<PUBLIC_IP_FOR_BASTION_HOST>
 
 # Curl Test for Bastion EC2 Instance to Private EC2 Instances
 curl  http://<Private-Instance-1-Private-IP>

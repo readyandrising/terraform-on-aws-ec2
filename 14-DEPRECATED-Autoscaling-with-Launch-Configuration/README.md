@@ -110,7 +110,7 @@ https://www.worldtimebuddy.com/utc-to-est-converter
 15. Userdata
 - app1-install.sh
 16. EC2 Instance Private Keys
-- private-key/terraform-key.pem
+- private-key/northvirginia-key.pem
 
 
 ## Step-03: c3-local-values.tf
